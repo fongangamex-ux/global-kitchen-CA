@@ -26,6 +26,18 @@ app.get('/', (req, res) => {
 // All routes inside recipeRoutes will now start with /api/recipes
 app.use('/api/recipes', recipeRoutes);
 
+// Global Error Handling Middleware
+// This catches all errors thrown by route handlers and sends a formatted response
+app.use((err, req, res, next) => {
+  const statusCode = err.status || err.statusCode || 500;
+  const message = err.message || 'Internal Server Error';
+  
+  res.status(statusCode).json({
+    success: false,
+    message: message
+  });
+});
+
 // Define the port, default to 5000 if not specified in .env
 const PORT = process.env.PORT || 5000;
 
